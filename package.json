@@ -1,0 +1,21 @@
+{
+  "name": "pocket-terminal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA per accedere a PowerShell dal telefono",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "test:terminal": "node scripts/smoke.js",
+    "build": "node scripts/build.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "node-pty": "1.1.0",
+    "ws": "8.23.1"
+  }
+}

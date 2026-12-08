@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1715">
+  <meta name="description" content="Il terminale del tuo PC, a portata di mano. Collegati dal telefono con Pocket Terminal.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./vendor/xterm.css">
+  <link rel="stylesheet" href="./style.css">
+  <title>Pocket Terminal</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Pocket Terminal, pagina iniziale"><img src="./icon.svg" alt="" width="40" height="40"><span>Pocket<span class="brand-light">Terminal</span></span></a>
+      <span class="connection-state" id="connection-state" role="status">Disconnesso</span>
+    </header>
+    <main>
+      <section id="connect-view" class="connect-view" aria-labelledby="page-title">
+        <div class="intro">
+          <span class="eyebrow">DAL TELEFONO AL TUO PC</span>
+          <h1 id="page-title">Il tuo terminale.<br><span>Ovunque sei.</span></h1>
+          <p>Apri una sessione PowerShell sul tuo computer, direttamente dal telefono.</p>
+          <div class="connection-note"><span class="note-icon" aria-hidden="true">⌘</span><p>Il PC deve essere acceso e il servizio Pocket Terminal in esecuzione.</p></div>
+        </div>
+        <div class="connect-card">
+          <div class="card-heading"><span class="terminal-symbol" aria-hidden="true">›_</span><div><h2>Collega il tuo PC</h2><p>Una connessione, il tuo spazio di lavoro.</p></div></div>
+          <form id="connect-form">
+            <label for="endpoint">Indirizzo del PC</label>
+            <input id="endpoint" name="endpoint" type="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://il-tuo-pc.example.com" required aria-describedby="endpoint-help">
+            <p class="field-help" id="endpoint-help">Incolla l’indirizzo HTTPS del servizio sul PC.</p>
+            <label for="access-key">Chiave di accesso</label>
+            <div class="key-field"><input id="access-key" name="access-key" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="La chiave mostrata sul PC" required minlength="32"><button id="show-key" class="key-toggle" type="button" aria-label="Mostra chiave" aria-pressed="false">Mostra</button></div>
+            <p class="field-help">La chiave resta solo in questa sessione del browser.</p>
+            <p class="form-message" id="connect-message" role="alert" hidden></p>
+            <button type="submit" id="connect-button" class="primary-button">Apri terminale</button>
+          </form>
+          <p class="connection-security"><span aria-hidden="true">◇</span> Accesso protetto da chiave personale</p>
+        </div>
+      </section>
+      <section id="terminal-view" class="terminal-view" aria-label="Terminale remoto" hidden>
+        <div class="terminal-heading"><div class="host-details"><span class="terminal-symbol" aria-hidden="true">›_</span><div><h1 id="host-name">Il tuo PC</h1><p id="shell-name">PowerShell</p></div></div><button id="disconnect-button" class="secondary-button" type="button">Disconnetti</button></div>
+        <p id="terminal-message" class="terminal-message" role="status" hidden></p>
+        <div class="terminal-frame"><div id="terminal" aria-label="Sessione PowerShell interattiva"></div></div>
+        <div class="keybar" aria-label="Tasti rapidi del terminale">
+          <button type="button" data-key="escape">Esc</button><button type="button" data-key="tab">Tab</button><button type="button" data-key="interrupt" aria-label="Interrompi, Control C">Ctrl+C</button><button type="button" data-key="up" aria-label="Freccia su">↑</button><button type="button" data-key="down" aria-label="Freccia giù">↓</button><button type="button" data-key="left" aria-label="Freccia sinistra">←</button><button type="button" data-key="right" aria-label="Freccia destra">→</button><button type="button" data-key="enter" aria-label="Invio">Invio</button>
+        </div>
+        <div class="terminal-tools"><button type="button" id="paste-button" class="text-button">Incolla</button><button type="button" id="clear-button" class="text-button">Pulisci schermo</button><span>La sessione termina alla disconnessione</span></div>
+      </section>
+      <aside class="install-panel" id="install-panel"><div><strong>Sempre a portata di mano</strong><p id="install-help">Aggiungi Pocket Terminal alla schermata Home dal menu del browser.</p></div><button id="install-button" class="secondary-button" type="button" hidden>Installa app</button></aside>
+    </main>
+    <footer><span>Pocket Terminal</span><span>Il tuo PC. Il tuo controllo.</span></footer>
+  </div>
+  <script src="./vendor/xterm.js"></script>
+  <script src="./vendor/addon-fit.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
