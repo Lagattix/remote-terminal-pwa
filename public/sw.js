@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'pocket-terminal-shell-v2';
+const CACHE = 'pocket-terminal-shell-v3';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './vendor/xterm.js', './vendor/xterm.css', './vendor/addon-fit.js'];
 const assetURLs = new Set(ASSETS.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([...assetURLs])).then(() => self.skipWaiting())));

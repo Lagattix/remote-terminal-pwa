@@ -32,10 +32,10 @@
           <div class="card-heading"><span class="terminal-symbol" aria-hidden="true">›_</span><div><h2>Collega il tuo PC</h2><p>Una connessione, il tuo spazio di lavoro.</p></div></div>
           <form id="connect-form">
             <label for="endpoint">Indirizzo del PC</label>
-            <input id="endpoint" name="endpoint" type="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://il-tuo-pc.example.com" required aria-describedby="endpoint-help">
+            <input id="endpoint" name="remote-pc-url" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://il-tuo-pc.example.com" required aria-describedby="endpoint-help">
             <p class="field-help" id="endpoint-help">Incolla l’indirizzo HTTPS del servizio sul PC.</p>
             <label for="access-key">Chiave di accesso</label>
-            <div class="key-field"><input id="access-key" name="access-key" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="La chiave mostrata sul PC" required minlength="32"><button id="show-key" class="key-toggle" type="button" aria-label="Mostra chiave" aria-pressed="false">Mostra</button></div>
+            <div class="key-field"><input id="access-key" name="remote-pc-access-key" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" placeholder="La chiave mostrata sul PC" required minlength="32"><button id="show-key" class="key-toggle" type="button" aria-label="Mostra chiave" aria-pressed="false">Mostra</button></div>
             <p class="field-help">La chiave resta solo in questa sessione del browser.</p>
             <p class="form-message" id="connect-message" role="alert" hidden></p>
             <button type="submit" id="connect-button" class="primary-button">Apri terminale</button>
