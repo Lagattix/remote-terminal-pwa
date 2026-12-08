@@ -68,6 +68,7 @@ La build crea `dist/` con l'interfaccia statica e le librerie del terminale. Nes
 
 - **Porta già occupata:** chiudi una precedente istanza; il launcher non riutilizza un server che non ha avviato.
 - **PC non raggiungibile:** verifica che la finestra di avvio sia aperta e che l'indirizzo del tunnel sia quello corrente. Il PC in sospensione interrompe l'accesso.
+- **Nome DNS inesistente / ENOTFOUND:** il dominio temporaneo può impiegare qualche secondo a diventare raggiungibile. Alcuni DNS di rete non risolvono i domini `trycloudflare.com`: prova dal telefono su rete mobile o con DNS sicuro nel browser. Il launcher segnala quando non riesce a verificare HTTPS dal PC; non modifica le impostazioni DNS di Windows. La verifica tecnica opzionale `node scripts/check-remote.js --secure-dns` usa DNS-over-HTTPS solo nel processo di test, mantenendo la verifica dei certificati TLS.
 - **Cloudflared mancante:** installalo e riapri la finestra. Il launcher cerca anche nella cartella standard di Windows.
 - **Chiave rifiutata:** copia la chiave completa dalla finestra del PC. Dopo troppi tentativi, attendi prima di riprovare.
 - **Diagnostica:** i log di avvio sono in `.local/`; non pubblicarli senza averne controllato il contenuto.

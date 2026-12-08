@@ -109,10 +109,28 @@ try {
     }
     if (-not $remoteUrl) { throw "Cloudflare non ha restituito un indirizzo entro 60 secondi. Dettagli: $tunnelError" }
 
+    $remoteReady = $false
+    $deadline = [DateTime]::UtcNow.AddSeconds(15)
+    while ([DateTime]::UtcNow -lt $deadline) {
+        $serverProcess.Refresh()
+        $tunnelProcess.Refresh()
+        if ($serverProcess.HasExited -or $tunnelProcess.HasExited) { throw 'Il server o il tunnel si sono arrestati durante la verifica. Controlla i log in .local.' }
+        try {
+            $remoteHealth = Invoke-RestMethod -Uri "$remoteUrl/api/health" -Headers @{Origin='https://lagattix.github.io'} -TimeoutSec 4
+            if ($remoteHealth.ok -eq $true) { $remoteReady = $true; break }
+        } catch { }
+        Start-Sleep -Milliseconds 1000
+    }
+
     $accessKey = $env:REMOTE_TERMINAL_KEY
     if (-not $accessKey) { $accessKey = (Get-Content -LiteralPath (Join-Path $localDirectory 'access-key') -Raw).Trim() }
     Write-Host ''
-    Write-Host 'POCKET TERMINAL - PC disponibile' -ForegroundColor Green
+    if ($remoteReady) {
+        Write-Host 'POCKET TERMINAL - collegamento HTTPS verificato' -ForegroundColor Green
+    } else {
+        Write-Host 'POCKET TERMINAL - server locale e tunnel avviati' -ForegroundColor Yellow
+        Write-Warning 'Verifica HTTPS da questo PC non riuscita: possibile ritardo DNS o filtro della rete. Dal telefono prova la rete mobile; consulta la guida per i DNS.'
+    }
     Write-Host 'Sul telefono apri: https://lagattix.github.io/remote-terminal-pwa/'
     Write-Host ''
     Write-Host "Indirizzo del PC: $remoteUrl" -ForegroundColor Cyan
